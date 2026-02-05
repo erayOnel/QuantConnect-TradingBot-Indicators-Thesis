@@ -1,0 +1,130 @@
+from AlgorithmImports import *
+
+from Indicators import SMA_Indicator, Stop_Loss, Trail_Stop_Loss, Open_Gap, Dynamic_Universes, Experimental_Twitter, \
+    Forex_BB, Options_Trading, Index_Membership_Rebalance, Book_To_Market, Momentum_Rotation, Volatility_Risk, \
+    VIX_Renew, Spread_Analyse
+
+
+def get_algorithm(indicator_name):
+    if indicator_name == "SMA_Algorithm":
+        return SMA_Indicator.SMA_Algorithm
+    elif indicator_name == "Stop_Loss_Algorithm":
+        return Stop_Loss.Stop_Loss_Algorithm
+    elif indicator_name == "Trailing_Stop_Loss":
+        return Trail_Stop_Loss.Trailing_Stop_Loss
+    elif indicator_name == "Open_Gap_Strategy":
+        return Open_Gap.Open_Gap_Strategy
+    elif indicator_name == "Dynamic_Universe_Algorithm":
+        return Dynamic_Universes.Dynamic_Universe_Algorithm
+    elif indicator_name == "Experimental_Twitter_Bot":
+        return Experimental_Twitter.Experimental_Twitter_Bot
+    elif indicator_name == "Forex_Bollinger_Band":
+        return Forex_BB.Forex_Bollinger_Band
+    # Hatalı
+    # elif indicator_name == "Options_Trading_Algorithm":
+    #     return Options_Trading.Options_Trading_Algorithm
+    elif indicator_name == "Index_Rebalance":
+        return Index_Membership_Rebalance.Index_Rebalance
+    elif indicator_name == "Net_Current_Value_Effect":
+        return Book_To_Market.Net_Current_Value_Effect
+    elif indicator_name == "Momentum_Asset_Allocation":
+        return Momentum_Rotation.Momentum_Asset_Allocation
+    # Hatalı
+    # elif indicator_name == "Volatility_Risk_Premium_Effect":
+    #     return Volatility_Risk.Volatility_Risk_Premium_Effect
+    elif indicator_name == "CBOE_Data_Algorithm":
+        return VIX_Renew.CBOE_Data_Algorithm
+    elif indicator_name == "Pairs_Trading":
+        return Spread_Analyse.Pairs_Trading
+    else:
+        raise ValueError("Invalid_Indicator")
+
+
+selected_algo = get_algorithm("Dynamic_Universe_Algorithm")
+
+
+class Algorithm(selected_algo):
+    def initialize(self):
+        self.setStartDate = (2022, 1, 1)
+        self.setEndDate = (2025, 1, 1)
+
+        self.symbols = ['PCG', 'CMCSK', 'MHS', 'GPN', 'CHD', 'T', 'CCK', 'FOXA', 'SYF', 'AMD', 'TLAB', 'PETM', 'LEH',
+                      'STJ', 'ANF', 'FBHS', 'TSG', 'FDO', 'AMZN', 'LYB', 'PSX', 'TRIP', 'X', 'SMS', 'EQIX', 'VTR', 'OI',
+                      'WLTW', 'NVR', 'JEF', 'COV', 'FLS', 'KFT', 'PLL', 'RRD', 'CA', 'MAT', 'FL', 'MTD', 'MSCI', 'MEE',
+                      'FDC', 'TECH', 'MFE', 'MON', 'SWN', 'LEG', 'ODFL', 'AWK', 'ANR', 'LYV', 'PAYC', 'CPRI', 'ESRX',
+                      'DLTR', 'CSRA', 'NDSN', 'TIF', 'BCR', 'EPAM', 'HAR', 'JCP', 'V', 'DOW', 'FRX', 'MKTX', 'BRO',
+                      'CAM', 'APOL', 'WYN', 'UHS', 'JWN', 'TSCO', 'TMC', 'HOT', 'TSO', 'PVH', 'VAR', 'MAA', 'RAI',
+                      'DXC', 'RMD', 'ATVI', 'RIG', 'R', 'FMC', 'ALK', 'BHF', 'SWKS', 'QEP', 'FOSL', 'JNPR', 'TTWO',
+                      'STR', 'AET', 'IEX', 'MOH', 'FRE', 'CEPH', 'PRGO', 'KMI', 'DG', 'DLPH', 'TDG', 'SBAC', 'ALLE',
+                      'CNC', 'ABMD', 'KSS', 'CBE', 'CTX', 'USL', 'CFN', 'WU', 'HPE', 'TEL', 'PCL', 'DRE', 'IR', 'PCLN',
+                      'RDC', 'SBNY', 'DNB', 'TSLA', 'BIG', 'LRCX', 'TYC', 'BTU', 'LNT', 'XRX', 'KG', 'DWDP', 'ALB',
+                      'CDAY', 'GMCR', 'BWA', 'FLIR', 'BXLT', 'DISH', 'RAD', 'ICE', 'AV', 'NFLX', 'BMC', 'REG', 'DF',
+                      'TYL', 'ETFC', 'GOOGL', 'FFIV', 'NLSN', 'SLR', 'CFG', 'FDS', 'XYL', 'HBI', 'CIEN', 'ESS', 'EQT',
+                      'RCL', 'HRL', 'PNR', 'GNW', 'LXK', 'MIL', 'NBR', 'CPRT', 'HSIC', 'DTV', 'CBOE', 'PCS', 'TRMB',
+                      'MGM', 'EP', 'SBUX', 'YHOO', 'AAP', 'HWM', 'CZR', 'OMX', 'COTY', 'NCLH', 'LIFE', 'FII', 'LDOS',
+                      'TGNA', 'PYPL', 'VRSK', 'BEAM', 'SEDG', 'LW', 'BIO', 'TRB', 'CCE', 'HSP', 'TMUS', 'CPWR', 'LLTC',
+                      'MUR', 'TER', 'NSM', 'UNM', 'CHK', 'CVG', 'WB', 'LDW', 'AMCR', 'NCR', 'ABS', 'CTLT', 'GME', 'AN',
+                      'PTC', 'GENZ', 'CHTR', 'SBL', 'APC', 'JBHT', 'SCG', 'HOG', 'CMG', 'ILMN', 'BR', 'ITT', 'LSI',
+                      'SIAL', 'BRCM', 'RRC', 'COG', 'ZTS', 'HFC', 'JBL', 'DYN', 'SWY', 'NAVI', 'HCA', 'Q', 'FTI',
+                      'SHLD', 'STE', 'TE', 'TIE', 'JEC', 'GGP', 'WST', 'CCI', 'KORS', 'COO', 'VRTX', 'SLG', 'EXPE',
+                      'ROL', 'JNY', 'KMX', 'PENN', 'CVC', 'AJG', 'WIN', 'UDR', 'UAA', 'INFO', 'MRNA', 'HNZ', 'CPT', 'O',
+                      'CB', 'FLT', 'COL', 'DJ', 'DXCM', 'STX', 'WPX', 'GRA', 'MOS', 'NOW', 'UA', 'UAL', 'SUN', 'ZBRA',
+                      'FHN', 'PGN', 'CNX', 'ULTA', 'CSC', 'GNRC', 'MI', 'NFX', 'VNT', 'SAI', 'ALTR', 'XLNX', 'ACN',
+                      'MLM', 'DLR', 'HLT', 'ANET', 'NWS', 'GHC', 'BBBY', 'AMG', 'BMS', 'JNS', 'PCP', 'FAST', 'CDW',
+                      'EVRG', 'SNI', 'STZ', 'MTCH', 'PKG', 'MBI', 'ABK', 'IPGP', 'ARNC', 'QRVO', 'BS', 'EVHC', 'BJS',
+                      'MWW', 'TEG', 'RJF', 'SLM', 'TFX', 'AOS', 'SIG', 'ALXN', 'GR', 'MHK', 'NXPI', 'FTR', 'XL', 'MPWR',
+                      'S', 'NYX', 'WCG', 'FANG', 'ACE', 'TDY', 'AME', 'FNM', 'VIAB', 'AGN', 'AA', 'POOL', 'MAC', 'GRMN',
+                      'LUK', 'MJN', 'HCBK', 'PDCO', 'FRT', 'CERN', 'DPZ', 'LKQ', 'AVGO', 'MNST', 'DELL', 'FB', 'CVH',
+                      'IGT', 'CXO', 'AVB', 'NBL', 'FTV', 'BLK', 'AYI', 'ANDV', 'ACAS', 'OGN', 'ABBV', 'DO', 'NKTR',
+                      'IT', 'FSLR', 'TWC', 'DV', 'GT', 'LLL', 'SVU', 'SE', 'JOY', 'JDSU', 'ROST', 'CE', 'KSE', 'SII',
+                      'M', 'EXR', 'PBCT', 'KEYS', 'WFM', 'MOLX', 'MXIM', 'NVLS', 'CLF', 'OTIS', 'DNR', 'CELG', 'WFR',
+                      'BC', 'ANSS', 'TWTR', 'DPS', 'HII', 'LVS', 'CTVA', 'DAL', 'NOV', 'GPS', 'DFS', 'URBN', 'SNPS',
+                      'ATI', 'AYE', 'SPLS', 'ESV', 'LM', 'ODP', 'PTV', 'KSU', 'URI', 'XTO', 'KRFT', 'SRCL', 'DD', 'TWX',
+                      'FTNT', 'WAB', 'CEG', 'ARG', 'ADT', 'INCY', 'SGP', 'RX', 'AIV', 'GAS', 'ENPH', 'THC', 'LVLT',
+                      'CARR', 'SIVB', 'STI', 'AKS', 'ARE', 'MPC', 'ADS', 'KHC', 'RE', 'PBI', 'RSH', 'TDC', 'EK', 'ENDP',
+                      'FLR', 'RHT', 'XEC', 'SLE', 'JKHY', 'MMI', 'AAL', 'GM', 'TSS', 'NYT', 'LO', 'HP', 'CPGX', 'KBH',
+                      'QTRN', 'INTU', 'REGN', 'MNK', 'NOVL', 'HRB', 'FRC', 'CRM', 'HRS', 'IDXX', 'WRB', 'EW', 'ATO',
+                      'HOLX', 'RTN', 'CDNS', 'FOX', 'GLK', 'AVP', 'EMC', 'DISCK', 'POM', 'NE', 'ETSY', 'SNDK', 'ALGN',
+                      'CRL']
+        # self.symbols = ["SPY"]
+
+        super().initialize()
+
+        # ['PCG', 'CMCSK', 'MHS', 'GPN', 'CHD', 'T', 'CCK', 'FOXA', 'SYF', 'AMD', 'TLAB', 'PETM', 'LEH',
+        #               'STJ', 'ANF', 'FBHS', 'TSG', 'FDO', 'AMZN', 'LYB', 'PSX', 'TRIP', 'X', 'SMS', 'EQIX', 'VTR', 'OI',
+        #               'WLTW', 'NVR', 'JEF', 'COV', 'FLS', 'KFT', 'PLL', 'RRD', 'CA', 'MAT', 'FL', 'MTD', 'MSCI', 'MEE',
+        #               'FDC', 'TECH', 'MFE', 'MON', 'SWN', 'LEG', 'ODFL', 'AWK', 'ANR', 'LYV', 'PAYC', 'CPRI', 'ESRX',
+        #               'DLTR', 'CSRA', 'NDSN', 'TIF', 'BCR', 'EPAM', 'HAR', 'JCP', 'V', 'DOW', 'FRX', 'MKTX', 'BRO',
+        #               'CAM', 'APOL', 'WYN', 'UHS', 'JWN', 'TSCO', 'TMC', 'HOT', 'TSO', 'PVH', 'VAR', 'MAA', 'RAI',
+        #               'DXC', 'RMD', 'ATVI', 'RIG', 'R', 'FMC', 'ALK', 'BHF', 'SWKS', 'QEP', 'FOSL', 'JNPR', 'TTWO',
+        #               'STR', 'AET', 'IEX', 'MOH', 'FRE', 'CEPH', 'PRGO', 'KMI', 'DG', 'DLPH', 'TDG', 'SBAC', 'ALLE',
+        #               'CNC', 'ABMD', 'KSS', 'CBE', 'CTX', 'USL', 'CFN', 'WU', 'HPE', 'TEL', 'PCL', 'DRE', 'IR', 'PCLN',
+        #               'RDC', 'SBNY', 'DNB', 'TSLA', 'BIG', 'LRCX', 'TYC', 'BTU', 'LNT', 'XRX', 'KG', 'DWDP', 'ALB',
+        #               'CDAY', 'GMCR', 'BWA', 'FLIR', 'BXLT', 'DISH', 'RAD', 'ICE', 'AV', 'NFLX', 'BMC', 'REG', 'DF',
+        #               'TYL', 'ETFC', 'GOOGL', 'FFIV', 'NLSN', 'SLR', 'CFG', 'FDS', 'XYL', 'HBI', 'CIEN', 'ESS', 'EQT',
+        #               'RCL', 'HRL', 'PNR', 'GNW', 'LXK', 'MIL', 'NBR', 'CPRT', 'HSIC', 'DTV', 'CBOE', 'PCS', 'TRMB',
+        #               'MGM', 'EP', 'SBUX', 'YHOO', 'AAP', 'HWM', 'CZR', 'OMX', 'COTY', 'NCLH', 'LIFE', 'FII', 'LDOS',
+        #               'TGNA', 'PYPL', 'VRSK', 'BEAM', 'SEDG', 'LW', 'BIO', 'TRB', 'CCE', 'HSP', 'TMUS', 'CPWR', 'LLTC',
+        #               'MUR', 'TER', 'NSM', 'UNM', 'CHK', 'CVG', 'WB', 'LDW', 'AMCR', 'NCR', 'ABS', 'CTLT', 'GME', 'AN',
+        #               'PTC', 'GENZ', 'CHTR', 'SBL', 'APC', 'JBHT', 'SCG', 'HOG', 'CMG', 'ILMN', 'BR', 'ITT', 'LSI',
+        #               'SIAL', 'BRCM', 'RRC', 'COG', 'ZTS', 'HFC', 'JBL', 'DYN', 'SWY', 'NAVI', 'HCA', 'Q', 'FTI',
+        #               'SHLD', 'STE', 'TE', 'TIE', 'JEC', 'GGP', 'WST', 'CCI', 'KORS', 'COO', 'VRTX', 'SLG', 'EXPE',
+        #               'ROL', 'JNY', 'KMX', 'PENN', 'CVC', 'AJG', 'WIN', 'UDR', 'UAA', 'INFO', 'MRNA', 'HNZ', 'CPT', 'O',
+        #               'CB', 'FLT', 'COL', 'DJ', 'DXCM', 'STX', 'WPX', 'GRA', 'MOS', 'NOW', 'UA', 'UAL', 'SUN', 'ZBRA',
+        #               'FHN', 'PGN', 'CNX', 'ULTA', 'CSC', 'GNRC', 'MI', 'NFX', 'VNT', 'SAI', 'ALTR', 'XLNX', 'ACN',
+        #               'MLM', 'DLR', 'HLT', 'ANET', 'NWS', 'GHC', 'BBBY', 'AMG', 'BMS', 'JNS', 'PCP', 'FAST', 'CDW',
+        #               'EVRG', 'SNI', 'STZ', 'MTCH', 'PKG', 'MBI', 'ABK', 'IPGP', 'ARNC', 'QRVO', 'BS', 'EVHC', 'BJS',
+        #               'MWW', 'TEG', 'RJF', 'SLM', 'TFX', 'AOS', 'SIG', 'ALXN', 'GR', 'MHK', 'NXPI', 'FTR', 'XL', 'MPWR',
+        #               'S', 'NYX', 'WCG', 'FANG', 'ACE', 'TDY', 'AME', 'FNM', 'VIAB', 'AGN', 'AA', 'POOL', 'MAC', 'GRMN',
+        #               'LUK', 'MJN', 'HCBK', 'PDCO', 'FRT', 'CERN', 'DPZ', 'LKQ', 'AVGO', 'MNST', 'DELL', 'FB', 'CVH',
+        #               'IGT', 'CXO', 'AVB', 'NBL', 'FTV', 'BLK', 'AYI', 'ANDV', 'ACAS', 'OGN', 'ABBV', 'DO', 'NKTR',
+        #               'IT', 'FSLR', 'TWC', 'DV', 'GT', 'LLL', 'SVU', 'SE', 'JOY', 'JDSU', 'ROST', 'CE', 'KSE', 'SII',
+        #               'M', 'EXR', 'PBCT', 'KEYS', 'WFM', 'MOLX', 'MXIM', 'NVLS', 'CLF', 'OTIS', 'DNR', 'CELG', 'WFR',
+        #               'BC', 'ANSS', 'TWTR', 'DPS', 'HII', 'LVS', 'CTVA', 'DAL', 'NOV', 'GPS', 'DFS', 'URBN', 'SNPS',
+        #               'ATI', 'AYE', 'SPLS', 'ESV', 'LM', 'ODP', 'PTV', 'KSU', 'URI', 'XTO', 'KRFT', 'SRCL', 'DD', 'TWX',
+        #               'FTNT', 'WAB', 'CEG', 'ARG', 'ADT', 'INCY', 'SGP', 'RX', 'AIV', 'GAS', 'ENPH', 'THC', 'LVLT',
+        #               'CARR', 'SIVB', 'STI', 'AKS', 'ARE', 'MPC', 'ADS', 'KHC', 'RE', 'PBI', 'RSH', 'TDC', 'EK', 'ENDP',
+        #               'FLR', 'RHT', 'XEC', 'SLE', 'JKHY', 'MMI', 'AAL', 'GM', 'TSS', 'NYT', 'LO', 'HP', 'CPGX', 'KBH',
+        #               'QTRN', 'INTU', 'REGN', 'MNK', 'NOVL', 'HRB', 'FRC', 'CRM', 'HRS', 'IDXX', 'WRB', 'EW', 'ATO',
+        #               'HOLX', 'RTN', 'CDNS', 'FOX', 'GLK', 'AVP', 'EMC', 'DISCK', 'POM', 'NE', 'ETSY', 'SNDK', 'ALGN',
+        #               'CRL']

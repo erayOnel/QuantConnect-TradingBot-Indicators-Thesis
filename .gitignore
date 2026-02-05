@@ -1,0 +1,11 @@
+config.json
+config
+
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+
+data/
+backtests/
+.ipynb_checkpoints
